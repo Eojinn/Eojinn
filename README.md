@@ -3,7 +3,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=venom&height=220&color=0:000000,50:3b0000,100:8b0000&text=EOJIN%20KIM&fontSize=72&fontColor=e0e0e0&fontAlign=50&fontAlignY=45&stroke=8b0000&strokeWidth=2&desc=S%20U%20R%20V%20I%20V%20A%20L%20%20%20L%20O%20G&descSize=18&descAlignY=72&animation=fadeIn" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Special+Elite&size=20&duration=3500&pause=900&color=B30000&center=true&vCenter=true&width=620&lines=%3E+LOADING+SUBJECT+DATA...;%3E+SUBJECT%3A+EOJIN+KIM+%E2%80%94+STATUS%3A+ALIVE;%3E+AWARD+FOUND%3A+SK+SHIELDUS+ROOKIES+%E2%80%94+GRAND+PRIZE;%3E+MISSION+LOG%3A+FC1878+IN+PROGRESS" alt="boot sequence"/>
+<img src="https://readme-typing-svg.demolab.com?font=Special+Elite&size=20&duration=3500&pause=900&color=B30000&center=true&vCenter=true&width=620&lines=%3E+LOADING+SUBJECT+DATA...;%3E+SUBJECT%3A+EOJIN+KIM+%E2%80%94+STATUS%3A+ALIVE;%3E+AWARD+FOUND%3A+SK+SHIELDUS+ROOKIES+%E2%80%94+GRAND+PRIZE;%3E+RESEARCH+FILE%3A+AES+%2F+RSA+%2F+HYBRID+DB+ENCRYPTION;%3E+MISSION+LOG%3A+FC1878+IN+PROGRESS" alt="boot sequence"/>
 
 <br/>
 
@@ -14,7 +14,7 @@
 <br/>
 
 **Spring Boot 기반 백엔드 개발자 · 보안을 먼저 생각하는 DevSecOps 지향**<br/>
-<sub>SK쉴더스 Rookies 개발 5기 🏆 대상 · 실시간 축구 플랫폼 FC1878 개발 중</sub>
+<sub>SK쉴더스 Rookies 개발 5기 🏆 대상 · 융합보안논문지 논문 게재(주저자) · 실시간 축구 플랫폼 FC1878 개발 중</sub>
 
 </div>
 
@@ -32,8 +32,11 @@
 │                  Full-Stack Developer                    │
 │                  DevSecOps Operative                     │
 │  LOCATION ...... Seoul, Republic of Korea                │
+│  EDUCATION ..... Univ. of Suwon, Information Security    │
 │  DECORATION .... SK Shieldus Rookies Dev 5th             │
 │                  ★ GRAND PRIZE ★                         │
+│  PUBLICATION ... KCSA Journal Vol.25 No.4 (2025)         │
+│                  DB Encryption: AES / RSA / Hybrid       │
 │  STATUS ........ STILL ALIVE. STILL CODING.              │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -151,7 +154,35 @@
 ---
 
 <!-- ═══════════════════════  FILE 005  ═══════════════════════ -->
-## 🛡️ FILE 005 — SECURITY PROTOCOL
+## 🔬 FILE 005 — RESEARCH ARCHIVE
+
+```text
+┌─ RESEARCH FILE ── SPECIMEN: DATABASE ENCRYPTION ─────────────────────┐
+│  ARCHIVE ....... KCSA Journal Vol.25 No.4 (2025.10)                  │
+│  ROLE .......... First Author                                        │
+│  SUBJECTS ...... AES (symmetric) · RSA (asymmetric) · AES+RSA Hybrid │
+│  TEST FIELD .... MySQL · SQLite  x  Text · Image datasets            │
+│  STATUS ........ PUBLISHED                                           │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+**📄 AES, RSA, Hybrid 기반 데이터베이스 암·복호화 성능 분석**<br/>
+<sub>김어진(주저자), 전상훈(교신저자) · 융합보안논문지 제25권 제4호 (2025.10) · [doi:10.33778/kcsa.2025.25.4.207](https://doi.org/10.33778/kcsa.2025.25.4.207)</sub>
+
+| 🧫 | 내용 |
+|---|---|
+| **목적** | 데이터베이스 보안 기능을 만들 때 어떤 암호 방식을 고를지 판단할 근거 마련 |
+| **방법** | Java + JDBC 로 AES · RSA · AES+RSA 하이브리드 암호 시스템을 직접 구현해 MySQL · SQLite 에 적용, 텍스트(FIFA, Top5) · 이미지(GTSRB, Chest X-ray) 데이터셋의 크기별 암·복호화 시간과 메모리 사용량 측정 |
+| **결과** | 모든 조건에서 **AES 가 가장 빠르고 메모리를 적게 씀**, 하이브리드는 중간, RSA 는 가장 느림. 텍스트가 이미지보다 빠르고 가벼웠고, DBMS 는 SQLite 가 MySQL 보다 전반적으로 우수 |
+| **의의** | 알고리즘 구조 · 데이터 처리 복잡성 · DBMS 동작 방식의 차이로 원인을 분석하고, 보안성과 성능의 균형을 위한 하이브리드 방식의 실질적 참고 자료 제시 |
+
+> *"Not every lock is worth its weight. Measure before you encrypt."*
+> — research notes, specimen log
+
+---
+
+<!-- ═══════════════════════  FILE 006  ═══════════════════════ -->
+## 🛡️ FILE 006 — SECURITY PROTOCOL
 
 ```diff
 + [SECURED]  Secrets ............ 환경변수 · gitignore 설정만, 코드에 기본 비밀 값 없음
@@ -204,7 +235,7 @@
 ---
 
 <!-- ═══════════════════════  ACQUIRED ITEMS  ═══════════════════════ -->
-## 🏅 ACQUIRED ITEMS — Awards & Training
+## 🏅 ACQUIRED ITEMS — Awards · Publications · Certificates
 
 <div align="center">
 
@@ -226,6 +257,7 @@
 | TYPE | ITEM | STATUS |
 |---|---|---|
 | 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** | ACQUIRED |
+| 📄 PAPER | **AES, RSA, Hybrid 기반 데이터베이스 암·복호화 성능 분석** — 융합보안논문지 25권 4호 (2025.10), 주저자 · [DOI](https://doi.org/10.33778/kcsa.2025.25.4.207) | PUBLISHED |
 | 🐧 CERTIFICATE | 리눅스마스터 1급 | PREPARING |
 
 <!-- 수상 날짜 · 수상 프로젝트 이름, 다른 자격증 · 교육은 위 표에 한 줄씩 추가 -->
@@ -237,6 +269,7 @@
 
 ```text
 [ DAY ??? ]  SK쉴더스 Rookies 개발 5기 — 🏆 대상 수상, RARE ITEM 획득
+[ 2025.10 ]  📄 논문 게재 — 융합보안논문지 25권 4호 (DB 암·복호화 성능 분석, 주저자)
 [ DAY ??? ]  OPERATION PITCH 개시 — Spring Boot · React 로 FC1878 뼈대 구축
 [ DAY ??? ]  실데이터 연동 (football-data.org) · JWT · 소셜 로그인
 [ DAY ??? ]  CI 파이프라인 · 키 유출 이중 검사 구축
