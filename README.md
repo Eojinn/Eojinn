@@ -3,13 +3,18 @@
 
 <img src="https://capsule-render.vercel.app/api?type=venom&height=220&color=0:000000,50:3b0000,100:8b0000&text=EOJIN%20KIM&fontSize=72&fontColor=e0e0e0&fontAlign=50&fontAlignY=45&stroke=8b0000&strokeWidth=2&desc=S%20U%20R%20V%20I%20V%20A%20L%20%20%20L%20O%20G&descSize=18&descAlignY=72&animation=fadeIn" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Special+Elite&size=20&duration=3500&pause=900&color=B30000&center=true&vCenter=true&width=620&lines=%3E+LOADING+SUBJECT+DATA...;%3E+SUBJECT%3A+EOJIN+KIM+%E2%80%94+STATUS%3A+ALIVE;%3E+WARNING%3A+BUGS+DETECTED+IN+SECTOR+B;%3E+PRESS+ANY+KEY+TO+CONTINUE" alt="boot sequence"/>
+<img src="https://readme-typing-svg.demolab.com?font=Special+Elite&size=20&duration=3500&pause=900&color=B30000&center=true&vCenter=true&width=620&lines=%3E+LOADING+SUBJECT+DATA...;%3E+SUBJECT%3A+EOJIN+KIM+%E2%80%94+STATUS%3A+ALIVE;%3E+AWARD+FOUND%3A+SK+SHIELDUS+ROOKIES+%E2%80%94+GRAND+PRIZE;%3E+MISSION+LOG%3A+FC1878+IN+PROGRESS" alt="boot sequence"/>
 
 <br/>
 
 ![Status](https://img.shields.io/badge/CONDITION-FINE-2e7d32?style=for-the-badge&labelColor=0d0d0d)
 ![Ink](https://img.shields.io/badge/INK%20RIBBON-%C3%973-8b0000?style=for-the-badge&labelColor=0d0d0d)
 ![Views](https://komarev.com/ghpvc/?username=Eojinn&label=SURVIVORS%20ENCOUNTERED&color=8b0000&style=for-the-badge&labelColor=0d0d0d)
+
+<br/>
+
+**Spring Boot 기반 백엔드 개발자 · 보안을 먼저 생각하는 DevSecOps 지향**<br/>
+<sub>SK쉴더스 Rookies 개발 5기 🏆 대상 · 실시간 축구 플랫폼 FC1878 개발 중</sub>
 
 </div>
 
@@ -27,6 +32,8 @@
 │                  Full-Stack Developer                    │
 │                  DevSecOps Operative                     │
 │  LOCATION ...... Seoul, Republic of Korea                │
+│  DECORATION .... SK Shieldus Rookies Dev 5th             │
+│                  ★ GRAND PRIZE ★                         │
 │  STATUS ........ STILL ALIVE. STILL CODING.              │
 └──────────────────────────────────────────────────────────┘
 ```
@@ -45,7 +52,7 @@
 -               into a stable, maintainable form.
 -               STATUS ........ IN PROGRESS
 
-- [MISSION 02]  ⚽ Operation: Pitch
+- [MISSION 02]  ⚽ Operation: Pitch  →  FC1878 (see FILE 003)
 -               Building an all-in-one football (soccer) platform
 -               from the ground up.
 -               STATUS ........ IN PROGRESS
@@ -62,38 +69,180 @@
 
 ---
 
+<!-- ═══════════════════════  FILE 003  ═══════════════════════ -->
+## 📼 FILE 003 — MISSION REPORT : OPERATION PITCH
+
+```text
+┌─ MISSION REPORT ── OPERATION: PITCH ── CODENAME FC1878 ──────────────┐
+│  OBJECTIVE ..... All-in-one football platform for fans               │
+│                  fixtures · live scores · standings · predictions    │
+│                  community · tactics board · team builder            │
+│  ARSENAL ....... Java 21 · Spring Boot 4 · Spring Security · JPA     │
+│                  MySQL · Flyway · Redis · WebSocket (STOMP)          │
+│                  React 19 · Vite · Docker Compose · GitHub Actions   │
+│  INTEL ......... football-data.org · Wikidata · Naver News · Gemini  │
+│  STATUS ........ IN PROGRESS                                         │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+| 🔎 EVIDENCE | 내용 |
+|---|---|
+| **실시간** | 2분 주기 동기화 → 바뀐 경기만 WebSocket(STOMP)으로 푸시. 경기일정 · 경기 상세 · **실시간 예상 순위표** · 브라우저 경기 알림이 새로고침 없이 갱신 |
+| **인증 · 보안** | JWT + 리프레시 토큰 회전(Redis, 해시 저장 · HttpOnly 쿠키), 구글 · 카카오 · 애플 소셜 로그인, 로그인 시도 제한, 비밀번호 정책, 관리자 권한 매 요청 DB 재확인 |
+| **데이터** | 테이블 21개를 Flyway 마이그레이션(V1~V26)으로 관리, 외부 API 4종 연동, 분당 요청 한도를 지키는 단일 클라이언트 |
+| **기능** | 승부예측 자동 정산(스코어 · 소수 의견 · 연속 적중 보너스) · 주간 / 월간 랭킹, 팬 평점과 Gemini AI 경기 리뷰, DB 를 직접 조회하는 AI 챗봇(함수 호출), 전술판 · 팀빌더(공유 링크 · PNG 저장), 신고 · 관리자 페이지 |
+| **선수 사진** | Wikidata 사진 + **OpenCV 얼굴 인식**으로 얼굴 중심 자르기, 라이선스가 분명한 출처만 사용 |
+| **품질** | 테스트 클래스 25개(JUnit 5 · Mockito · Testcontainers), push 마다 CI(테스트 · 프론트 빌드), Swagger 문서, 전 코드 한국어 주석, README 에 아키텍처 · ER 다이어그램 |
+
+<div align="center">
+
+<a href="https://github.com/Eojinn/FC1878"><img src="https://img.shields.io/badge/OPEN%20MISSION%20FILE-FC1878-8b0000?style=for-the-badge&logo=github&logoColor=e0e0e0&labelColor=0d0d0d"/></a>
+<a href="https://github.com/Eojinn/FC1878#%EF%B8%8F-%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98"><img src="https://img.shields.io/badge/BLUEPRINT-ARCHITECTURE-3b0000?style=for-the-badge&labelColor=0d0d0d"/></a>
+<!-- 배포하면 데모 버튼 추가:
+<a href="https://데모주소"><img src="https://img.shields.io/badge/ENTER%20THE%20FACILITY-LIVE%20DEMO-b30000?style=for-the-badge&labelColor=0d0d0d"/></a>
+-->
+
+</div>
+
+---
+
+<!-- ═══════════════════════  FILE 004  ═══════════════════════ -->
+## 🧪 FILE 004 — INCIDENT REPORTS
+
+> *Recovered from the facility logs. Each entry: symptom → cause → containment → result.*
+
+<details>
+<summary><b>INCIDENT #01 — 외부 데이터 서버가 느려지자 "데이터 없음"이 1시간 동안 남던 문제</b></summary>
+
+- **SYMPTOM** 선수 페이지 커리어가 30초 넘게 로딩된 뒤 "찾지 못함"으로 표시, 서버 로그에 `Read timed out` 반복
+- **CAUSE** Wikidata 질의 3개를 차례로 보내 대기 시간이 쌓였고, 시간 초과를 "검색 결과 없음"과 같은 값으로 처리해 1시간 캐시
+- **CONTAINMENT** 실패(`null`)와 없음(빈 목록)을 구분해 실패는 캐시하지 않음, 질의 3개를 가상 스레드로 동시에 전송, 응답 대기 30초, 백그라운드 동기화는 20명 단위 + 질의 사이 휴식, 화면에 "다시 시도" 버튼
+- **RESULT** 질의 대기 시간이 더해지지 않아 붐빌 때도 한 번만 기다림, 외부 서버가 회복되면 즉시 정상 표시, 실패 케이스를 단위 테스트로 고정
+
+</details>
+
+<details>
+<summary><b>INCIDENT #02 — 뉴스가 전부 502로 실패</b></summary>
+
+- **SYMPTOM** 뉴스 페이지 502, 로그에 `no suitable HttpMessageConverter … text/plain`
+- **CAUSE** 외부 API가 JSON 본문을 `Content-Type: text/plain` 으로 응답
+- **CONTAINMENT** 문자열로 받은 뒤 직접 JSON 파싱, 모르는 필드는 무시, 파싱 실패 시 응답 앞부분을 로그로 남김
+- **RESULT** 응답 헤더가 바뀌어도 동작, 회귀 테스트 추가
+
+</details>
+
+<details>
+<summary><b>INCIDENT #03 — 공개된 JWT 기본 키가 운영에 들어갈 수 있던 위험</b></summary>
+
+- **SYMPTOM** 설정 파일에 예시 서명 키가 기본값으로 들어 있음 → 값을 아는 누구나 관리자 토큰 위조 가능
+- **CONTAINMENT** 코드에서 기본값 제거, 비어 있으면 실행마다 무작위 임시 키, 공개된 예시 값이나 32바이트 미만 키는 **서버가 켜지지 않게** 차단
+- **RESULT** 잘못된 설정이 "조용히" 운영에 나가는 경로 자체를 없앰, 테스트로 검증
+
+</details>
+
+<details>
+<summary><b>INCIDENT #04 — 비밀 값이 저장소에 섞여 들어갈 위험</b></summary>
+
+- **CONTAINMENT** 키는 환경변수 / gitignore 된 설정 파일에만, pre-commit 훅(토큰 · 개인 키 · 설정 폴더 · 빌드 결과물 검사) + GitHub Actions gitleaks 로 **이중 검사**
+- **RESULT** 로컬 검사를 건너뛰어도 push 단계에서 한 번 더 차단
+
+</details>
+
+---
+
+<!-- ═══════════════════════  FILE 005  ═══════════════════════ -->
+## 🛡️ FILE 005 — SECURITY PROTOCOL
+
+```diff
++ [SECURED]  Secrets ............ 환경변수 · gitignore 설정만, 코드에 기본 비밀 값 없음
++ [SECURED]  Leak Detection ..... pre-commit hook + GitHub Actions gitleaks
++ [SECURED]  Auth ............... JWT 서명 키 검증, 리프레시 토큰 회전 · 해시 저장 · HttpOnly
++ [SECURED]  Brute Force ........ 이메일 · IP 별 로그인 시도 제한 (Redis)
++ [SECURED]  Uploads ............ 확장자가 아닌 파일 내용으로 형식 판별, SVG 차단, 경로 조작 차단
++ [SECURED]  Authorization ...... 관리자 API 는 토큰이 아닌 DB 권한으로 매번 재확인
++ [SECURED]  Pipeline ........... push · PR 마다 테스트 · 빌드 자동 실행 (CI)
+- [PENDING]  DAST ............... OWASP ZAP 점검
+- [PENDING]  CD ................. 테스트 통과 → 자동 배포 (Docker · AWS)
+```
+
+---
+
 <!-- ═══════════════════════  INVENTORY  ═══════════════════════ -->
 ## 🎒 INVENTORY
 
 <div align="center">
 
-| SLOT | ITEM | | SLOT | ITEM |
-|:---:|:---:|:---:|:---:|:---:|
-**⚔️ WEAPONS — Languages**
+**⚔️ WEAPONS — Languages & Frameworks**
 
 | SLOT | ITEM | | SLOT | ITEM |
 |:---:|:---:|:---:|:---:|:---:|
-| `01` | ![Java](https://img.shields.io/badge/Java-0d0d0d?style=for-the-badge&logo=openjdk&logoColor=b30000) | | `02` | ![Python](https://img.shields.io/badge/Python-0d0d0d?style=for-the-badge&logo=python&logoColor=b30000) |
-| `03` | ![JavaScript](https://img.shields.io/badge/JavaScript-0d0d0d?style=for-the-badge&logo=javascript&logoColor=b30000) | | `04` | ![HTML](https://img.shields.io/badge/HTML-0d0d0d?style=for-the-badge&logo=html5&logoColor=b30000) |
-| `05` | ![CSS](https://img.shields.io/badge/CSS-0d0d0d?style=for-the-badge&logo=css&logoColor=b30000) | | `06` | ![React](https://img.shields.io/badge/React-0d0d0d?style=for-the-badge&logo=react&logoColor=b30000) |
+| `01` | ![Java](https://img.shields.io/badge/Java-0d0d0d?style=for-the-badge&logo=openjdk&logoColor=b30000) | | `02` | ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-0d0d0d?style=for-the-badge&logo=springboot&logoColor=b30000) |
+| `03` | ![Spring Security](https://img.shields.io/badge/Spring%20Security-0d0d0d?style=for-the-badge&logo=springsecurity&logoColor=b30000) | | `04` | ![JPA](https://img.shields.io/badge/JPA%20%2F%20Hibernate-0d0d0d?style=for-the-badge&logo=hibernate&logoColor=b30000) |
+| `05` | ![Python](https://img.shields.io/badge/Python-0d0d0d?style=for-the-badge&logo=python&logoColor=b30000) | | `06` | ![JavaScript](https://img.shields.io/badge/JavaScript-0d0d0d?style=for-the-badge&logo=javascript&logoColor=b30000) |
+| `07` | ![React](https://img.shields.io/badge/React-0d0d0d?style=for-the-badge&logo=react&logoColor=b30000) | | `08` | ![HTML](https://img.shields.io/badge/HTML%20%2F%20CSS-0d0d0d?style=for-the-badge&logo=html5&logoColor=b30000) |
 
 **🗝️ KEY ITEMS — Data & Infra**
 
 | SLOT | ITEM | | SLOT | ITEM |
 |:---:|:---:|:---:|:---:|:---:|
-| `07` | ![MySQL](https://img.shields.io/badge/MySQL-0d0d0d?style=for-the-badge&logo=mysql&logoColor=b30000) | | `08` | ![MariaDB](https://img.shields.io/badge/MariaDB-0d0d0d?style=for-the-badge&logo=mariadb&logoColor=b30000) |
-| `09` | ![Git](https://img.shields.io/badge/Git-0d0d0d?style=for-the-badge&logo=git&logoColor=b30000) | | `10` | ![AWS](https://img.shields.io/badge/AWS-0d0d0d?style=for-the-badge&logo=amazon&logoColor=b30000) |
+| `09` | ![MySQL](https://img.shields.io/badge/MySQL-0d0d0d?style=for-the-badge&logo=mysql&logoColor=b30000) | | `10` | ![MariaDB](https://img.shields.io/badge/MariaDB-0d0d0d?style=for-the-badge&logo=mariadb&logoColor=b30000) |
+| `11` | ![Redis](https://img.shields.io/badge/Redis-0d0d0d?style=for-the-badge&logo=redis&logoColor=b30000) | | `12` | ![Flyway](https://img.shields.io/badge/Flyway-0d0d0d?style=for-the-badge&logo=flyway&logoColor=b30000) |
+| `13` | ![Git](https://img.shields.io/badge/Git-0d0d0d?style=for-the-badge&logo=git&logoColor=b30000) | | `14` | ![AWS](https://img.shields.io/badge/AWS-0d0d0d?style=for-the-badge&logo=amazon&logoColor=b30000) |
 
 **🛡️ SURVIVAL GEAR — DevOps & Security**
 
 | SLOT | ITEM | | SLOT | ITEM |
 |:---:|:---:|:---:|:---:|:---:|
-| `11` | ![Linux](https://img.shields.io/badge/Linux-0d0d0d?style=for-the-badge&logo=linux&logoColor=b30000) | | `12` | ![Docker](https://img.shields.io/badge/Docker-0d0d0d?style=for-the-badge&logo=docker&logoColor=b30000) |
-| `13` | ![Postman](https://img.shields.io/badge/Postman-0d0d0d?style=for-the-badge&logo=postman&logoColor=b30000) | | `14` | ![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-0d0d0d?style=for-the-badge&logo=owasp&logoColor=b30000) |
+| `15` | ![Linux](https://img.shields.io/badge/Linux-0d0d0d?style=for-the-badge&logo=linux&logoColor=b30000) | | `16` | ![Docker](https://img.shields.io/badge/Docker-0d0d0d?style=for-the-badge&logo=docker&logoColor=b30000) |
+| `17` | ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-0d0d0d?style=for-the-badge&logo=githubactions&logoColor=b30000) | | `18` | ![Gradle](https://img.shields.io/badge/Gradle-0d0d0d?style=for-the-badge&logo=gradle&logoColor=b30000) |
+| `19` | ![Postman](https://img.shields.io/badge/Postman-0d0d0d?style=for-the-badge&logo=postman&logoColor=b30000) | | `20` | ![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-0d0d0d?style=for-the-badge&logo=owasp&logoColor=b30000) |
 
 <sub>※ 아이템을 조합하면 새로운 프로젝트가 생성됩니다</sub>
 
 </div>
+
+---
+
+<!-- ═══════════════════════  ACQUIRED ITEMS  ═══════════════════════ -->
+## 🏅 ACQUIRED ITEMS — Awards & Training
+
+<div align="center">
+
+```text
+        ╔══════════════════════════════════════════════╗
+        ║                                              ║
+        ║   ★ YOU OBTAINED A RARE ITEM ★               ║
+        ║                                              ║
+        ║   [ SK SHIELDUS ROOKIES — DEV 5TH ]          ║
+        ║           GRAND PRIZE                        ║
+        ║                                              ║
+        ║   "Proof of survival. Handle with care."     ║
+        ║                                              ║
+        ╚══════════════════════════════════════════════╝
+```
+
+</div>
+
+| TYPE | ITEM | STATUS |
+|---|---|---|
+| 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** | ACQUIRED |
+| 🐧 CERTIFICATE | 리눅스마스터 1급 | PREPARING |
+
+<!-- 수상 날짜 · 수상 프로젝트 이름, 다른 자격증 · 교육은 위 표에 한 줄씩 추가 -->
+
+---
+
+<!-- ═══════════════════════  SURVIVAL LOG  ═══════════════════════ -->
+## 📜 SURVIVAL LOG
+
+```text
+[ DAY ??? ]  SK쉴더스 Rookies 개발 5기 — 🏆 대상 수상, RARE ITEM 획득
+[ DAY ??? ]  OPERATION PITCH 개시 — Spring Boot · React 로 FC1878 뼈대 구축
+[ DAY ??? ]  실데이터 연동 (football-data.org) · JWT · 소셜 로그인
+[ DAY ??? ]  CI 파이프라인 · 키 유출 이중 검사 구축
+[ DAY ??? ]  실시간 스코어 · 실시간 순위표 · AI 챗봇 · 관리자 페이지
+[ NOW     ]  리눅스마스터 1급 준비 · 배포(Docker · AWS) 준비 중
+```
 
 ---
 
@@ -102,6 +251,7 @@
 
 <div align="center">
 
+<!-- 카드가 자주 깨지면 github-readme-stats 를 포크해서 내 Vercel 에 배포한 주소로 바꾸기 -->
 <img height="170" src="https://github-readme-stats.vercel.app/api?username=Eojinn&show_icons=true&hide_border=true&bg_color=0d0d0d&title_color=b30000&icon_color=b30000&text_color=c9c9c9&custom_title=VITAL%20SIGNS"/>
 <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Eojinn&layout=compact&hide_border=true&bg_color=0d0d0d&title_color=b30000&text_color=c9c9c9&custom_title=SAMPLES%20COLLECTED"/>
 
@@ -127,7 +277,13 @@
           YOUR PROGRESS HAS BEEN SAVED.
 ```
 
-<a href="mailto:aj41212@email.com"><img src="https://img.shields.io/badge/SEND%20TRANSMISSION-0d0d0d?style=for-the-badge&logo=gmail&logoColor=b30000"/></a>
+<a href="mailto:aj41212@gmail.com"><img src="https://img.shields.io/badge/SEND%20TRANSMISSION-0d0d0d?style=for-the-badge&logo=gmail&logoColor=b30000"/></a>
+<a href="https://github.com/Eojinn"><img src="https://img.shields.io/badge/FIELD%20RECORDS-0d0d0d?style=for-the-badge&logo=github&logoColor=b30000"/></a>
+<!-- 주소가 생기면 주석을 풀고 링크만 바꾸기
+<a href="https://velog.io/@아이디"><img src="https://img.shields.io/badge/RESEARCH%20NOTES-0d0d0d?style=for-the-badge&logo=velog&logoColor=b30000"/></a>
+<a href="https://www.linkedin.com/in/아이디"><img src="https://img.shields.io/badge/ALLIANCE-0d0d0d?style=for-the-badge&logo=linkedin&logoColor=b30000"/></a>
+<a href="이력서 PDF 주소"><img src="https://img.shields.io/badge/DOSSIER%20(RESUME)-0d0d0d?style=for-the-badge&logo=readdotcv&logoColor=b30000"/></a>
+-->
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:8b0000,50:3b0000,100:000000" width="100%"/>
 
