@@ -64,6 +64,10 @@
 +               Training in the depths of the terminal.
 +               Root access is the only way out.
 +               STATUS ........ PREPARING
+
++ [MISSION 04]  📝 Engineer Information Processing (정보처리기사)
++               Written exam cleared. One gate left: the practical.
++               STATUS ........ WRITTEN PASSED · PRACTICAL IN PROGRESS
 ```
 
 > *"Every endpoint is a locked door. Every pipeline needs a key.*
@@ -272,6 +276,7 @@
 |---|---|---|
 | 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** | ACQUIRED |
 | 📄 PAPER | **AES, RSA, Hybrid 기반 데이터베이스 암·복호화 성능 분석** — 융합보안논문지 25권 4호 (2025.10), 주저자 · [DOI](https://doi.org/10.33778/kcsa.2025.25.4.207) | PUBLISHED |
+| 📝 CERTIFICATE | 정보처리기사 — 필기 합격 · 실기 준비 중 | IN PROGRESS |
 | 🐧 CERTIFICATE | 리눅스마스터 1급 | PREPARING |
 
 <!-- 수상 날짜 · 수상 프로젝트 이름, 다른 자격증 · 교육은 위 표에 한 줄씩 추가 -->
@@ -290,7 +295,8 @@
 [ DAY ??? ]  실시간 스코어 · 실시간 순위표 · AI 챗봇 · 관리자 페이지
 [ DAY ??? ]  이메일 인증 · 회원 이용 정지 · 월드컵 / 유로 / 챔스 대진표
 [ DAY ??? ]  통계(팀 · 선수 기록) · API-Football 세부 기록 연동
-[ NOW     ]  리눅스마스터 1급 준비 · 배포(Docker · AWS) 준비 중
+[ DAY ??? ]  📝 정보처리기사 필기 합격 — 실기 준비 시작
+[ NOW     ]  정보처리기사 실기 · 리눅스마스터 1급 준비 · 배포(Docker · AWS) 준비 중
 ```
 
 ---
