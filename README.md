@@ -80,10 +80,12 @@
 │  OBJECTIVE ..... All-in-one football platform for fans               │
 │                  fixtures · live scores · standings · predictions    │
 │                  community · tactics board · team builder            │
+│                  team & player stats · AI chatbot · admin console    │
 │  ARSENAL ....... Java 21 · Spring Boot 4 · Spring Security · JPA     │
 │                  MySQL · Flyway · Redis · WebSocket (STOMP)          │
 │                  React 19 · Vite · Docker Compose · GitHub Actions   │
 │  INTEL ......... football-data.org · Wikidata · Naver News · Gemini  │
+│                  API-Football · BBC / ESPN / Guardian RSS            │
 │  STATUS ........ IN PROGRESS                                         │
 └──────────────────────────────────────────────────────────────────────┘
 ```
@@ -91,16 +93,16 @@
 | 🔎 EVIDENCE | 내용 |
 |---|---|
 | **실시간** | 2분 주기 동기화 → 바뀐 경기만 WebSocket(STOMP)으로 푸시. 경기일정 · 경기 상세 · **실시간 예상 순위표** · 브라우저 경기 알림이 새로고침 없이 갱신 |
-| **인증 · 보안** | JWT + 리프레시 토큰 회전(Redis, 해시 저장 · HttpOnly 쿠키), 구글 · 카카오 · 애플 소셜 로그인, 로그인 시도 제한, 비밀번호 정책, 관리자 권한 매 요청 DB 재확인 |
-| **데이터** | 테이블 21개를 Flyway 마이그레이션(V1~V26)으로 관리, 외부 API 4종 연동, 분당 요청 한도를 지키는 단일 클라이언트 |
-| **기능** | 승부예측 자동 정산(스코어 · 소수 의견 · 연속 적중 보너스) · 주간 / 월간 랭킹, 팬 평점과 Gemini AI 경기 리뷰, DB 를 직접 조회하는 AI 챗봇(함수 호출), 전술판 · 팀빌더(공유 링크 · PNG 저장), 신고 · 관리자 페이지 |
+| **인증 · 보안** | JWT + 리프레시 토큰 회전(Redis, 해시 저장 · HttpOnly 쿠키), 구글 · 카카오 · 애플 소셜 로그인, 이메일 인증 · 비밀번호 재설정(해시 · 1회용 토큰), 로그인 시도 제한, 비밀번호 정책, 관리자 권한 매 요청 DB 재확인 · 이용 정지 즉시 반영 |
+| **데이터** | 테이블 24개를 Flyway 마이그레이션(V1~V31)으로 관리, 외부 데이터 6곳 연동(football-data.org · API-Football · Wikidata · 네이버 · 해외 RSS · Gemini), 무료 플랜 한도(분당 10회 · 하루 100회)를 서버에서 지키는 요청 간격 · Redis 하루 사용량 카운터 |
+| **기능** | 월드컵 · 유로 · 챔스 조별리그 / 토너먼트 대진표 · 지난 대회 기록, 순위 화면 통계(팀 기록 · 포지션별 공격포인트 · 평점 · 태클 · 선방 같은 세부 기록), 승부예측 자동 정산(스코어 · 소수 의견 · 연속 적중 보너스) · 주간 / 월간 랭킹, 팬 평점과 Gemini AI 경기 리뷰, DB 를 직접 조회하는 AI 챗봇(함수 호출), 전술판 · 팀빌더(공유 링크 · PNG 저장), 신고 · 관리자 페이지 |
 | **선수 사진** | Wikidata 사진 + **OpenCV 얼굴 인식**으로 얼굴 중심 자르기, 라이선스가 분명한 출처만 사용 |
-| **품질** | 테스트 클래스 25개(JUnit 5 · Mockito · Testcontainers), push 마다 CI(테스트 · 프론트 빌드), Swagger 문서, 전 코드 한국어 주석, README 에 아키텍처 · ER 다이어그램 |
+| **품질** | 테스트 클래스 36개(JUnit 5 · Mockito · Testcontainers), push 마다 CI(테스트 · 프론트 빌드), Swagger 문서, 전 코드 한국어 주석, README 에 아키텍처 · ER 다이어그램 |
 
 <div align="center">
 
 <a href="https://github.com/Eojinn/FC1878"><img src="https://img.shields.io/badge/OPEN%20MISSION%20FILE-FC1878-8b0000?style=for-the-badge&logo=github&logoColor=e0e0e0&labelColor=0d0d0d"/></a>
-<a href="https://github.com/Eojinn/FC1878#%EF%B8%8F-%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98"><img src="https://img.shields.io/badge/BLUEPRINT-ARCHITECTURE-3b0000?style=for-the-badge&labelColor=0d0d0d"/></a>
+<a href="https://github.com/Eojinn/FC1878#architecture"><img src="https://img.shields.io/badge/BLUEPRINT-ARCHITECTURE-3b0000?style=for-the-badge&labelColor=0d0d0d"/></a>
 <!-- 배포하면 데모 버튼 추가:
 <a href="https://데모주소"><img src="https://img.shields.io/badge/ENTER%20THE%20FACILITY-LIVE%20DEMO-b30000?style=for-the-badge&labelColor=0d0d0d"/></a>
 -->
@@ -151,6 +153,16 @@
 
 </details>
 
+<details>
+<summary><b>INCIDENT #05 — 외부 API 키를 연결했는데 세부 기록이 0건</b></summary>
+
+- **SYMPTOM** API-Football 키 연결 후 12개 대회 모두 `plan: Free plans do not have access to this season` 응답, 선수 세부 기록(태클 · 선방 · 평점) 0건
+- **CAUSE** 무료 플랜은 2022~2024 시즌만 열려 있는데 이번 시즌(2026)을 요청
+- **CONTAINMENT** 받을 시즌을 설정으로 분리(기본 2024, 월드컵 2022 · 유로 2024는 대회별 지정), 오류 난 대회는 하루 쉬어 한도 낭비 방지, 하루 사용량은 Redis 로 세어 서버를 다시 켜도 한도 유지, 화면에 "2024-25 시즌 기록" 표시와 안내
+- **RESULT** 하루 100회 무료 한도 안에서 대회를 나눠 채움, 시즌 차이를 사용자에게 숨기지 않음, 시즌 선택 · 합산 로직을 단위 테스트로 고정
+
+</details>
+
 ---
 
 <!-- ═══════════════════════  FILE 005  ═══════════════════════ -->
@@ -191,6 +203,8 @@
 + [SECURED]  Brute Force ........ 이메일 · IP 별 로그인 시도 제한 (Redis)
 + [SECURED]  Uploads ............ 확장자가 아닌 파일 내용으로 형식 판별, SVG 차단, 경로 조작 차단
 + [SECURED]  Authorization ...... 관리자 API 는 토큰이 아닌 DB 권한으로 매번 재확인
++ [SECURED]  Accounts ........... 이메일 인증 · 재설정 토큰은 해시 · 1회용, 이용 정지 즉시 반영
++ [SECURED]  Rate Limits ........ 외부 API 무료 한도(분당 · 하루)를 서버가 지킴
 + [SECURED]  Pipeline ........... push · PR 마다 테스트 · 빌드 자동 실행 (CI)
 - [PENDING]  DAST ............... OWASP ZAP 점검
 - [PENDING]  CD ................. 테스트 통과 → 자동 배포 (Docker · AWS)
@@ -274,6 +288,8 @@
 [ DAY ??? ]  실데이터 연동 (football-data.org) · JWT · 소셜 로그인
 [ DAY ??? ]  CI 파이프라인 · 키 유출 이중 검사 구축
 [ DAY ??? ]  실시간 스코어 · 실시간 순위표 · AI 챗봇 · 관리자 페이지
+[ DAY ??? ]  이메일 인증 · 회원 이용 정지 · 월드컵 / 유로 / 챔스 대진표
+[ DAY ??? ]  통계(팀 · 선수 기록) · API-Football 세부 기록 연동
 [ NOW     ]  리눅스마스터 1급 준비 · 배포(Docker · AWS) 준비 중
 ```
 
