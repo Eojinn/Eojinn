@@ -126,7 +126,7 @@
 │                  ONDE   travel platform, the scan target             │
 │  MY ROLE ....... auth, my page, booking domain, scan module 2-1,     │
 │                  backend EC2 (Terraform)                             │
-│  RESULT ........ GRAND PRIZE (ARGUS + ONDE)                          │
+│  RESULT ........ GRAND PRIZE (ARGUS + ONDE) 2026.07.30               │
 │  STATUS ........ CLEARED                                             │
 └──────────────────────────────────────────────────────────────────────┘
 ```
@@ -364,12 +364,12 @@
 
 | TYPE | ITEM | STATUS |
 |---|---|---|
-| 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** — 최종 프로젝트 ARGUS · ONDE (FILE 004) | ACQUIRED |
+| 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** — 최종 프로젝트 ARGUS · ONDE (2026.07.30, FILE 004) | ACQUIRED |
 | 📄 PAPER | **AES, RSA, Hybrid 기반 데이터베이스 암·복호화 성능 분석** — 융합보안논문지 25권 4호 (2025.10), 주저자 · [DOI](https://doi.org/10.33778/kcsa.2025.25.4.207) | PUBLISHED |
 | 📝 CERTIFICATE | 정보처리기사 — 필기 합격 · 실기 준비 중 | IN PROGRESS |
 | 🐧 CERTIFICATE | 리눅스마스터 1급 | PREPARING |
 
-<!-- 수상 날짜, 다른 자격증 · 교육은 위 표에 한 줄씩 추가 -->
+<!-- 다른 자격증 · 교육은 위 표에 한 줄씩 추가 -->
 
 ---
 
@@ -383,7 +383,7 @@
 [ 2026.05 ]  Rookies 미니 3차 — MACTA (JWT 인증 · 보안 보완 · 마감 스케줄러)
 [ 2026.06 ]  Rookies 최종 — ONDE (숙소 · 렌터카 예약)
 [ 2026.07 ]  Rookies 최종 — ARGUS (악성 파일 업로드 진단 모듈 · Terraform)
-[ DAY ??? ]  🏆 SK쉴더스 Rookies 개발 5기 대상 수상 (ARGUS · ONDE), RARE ITEM 획득
+[ 2026.07 ]  🏆 SK쉴더스 Rookies 개발 5기 대상 수상 (ARGUS · ONDE, 07.30), RARE ITEM 획득
 [ DAY ??? ]  OPERATION PITCH 개시 — Spring Boot · React 로 FC1878 뼈대 구축
 [ DAY ??? ]  실데이터 연동 (football-data.org) · JWT · 소셜 로그인
 [ DAY ??? ]  CI 파이프라인 · 키 유출 이중 검사 구축
