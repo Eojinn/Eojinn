@@ -116,7 +116,76 @@
 ---
 
 <!-- ═══════════════════════  FILE 004  ═══════════════════════ -->
-## 🧪 FILE 004 — INCIDENT REPORTS
+## 🎖️ FILE 004 — TRAINING RECORD : SK SHIELDUS ROOKIES
+
+```text
+┌─ TRAINING RECORD ── SK SHIELDUS ROOKIES ── DEV 5TH ──────────────────┐
+│  PERIOD ........ 2026.02 - 2026.07 (by project commits)              │
+│  MISSIONS ...... 3 mini projects + 1 final project (2 systems)       │
+│  FINAL ......... ARGUS  web/API vulnerability scanner                │
+│                  ONDE   travel platform, the scan target             │
+│  MY ROLE ....... auth, my page, booking domain, scan module 2-1,     │
+│                  backend EC2 (Terraform)                             │
+│  RESULT ........ GRAND PRIZE                                         │
+│  STATUS ........ CLEARED                                             │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+| MISSION | 프로젝트 | 맡은 부분 | 기술 |
+|---|---|---|---|
+| **FINAL**<br/>2026.07 | **[ARGUS](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ARGUS)** — 웹 · API 취약점 자동 진단 플랫폼 (7명) | 악성 파일 업로드 진단 모듈, 증적 캡처 · 결과서, 백엔드 EC2 | Python · FastAPI · OWASP ZAP · Playwright · Terraform |
+| **FINAL**<br/>2026.05 ~ 06 | **[ONDE](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ONDE)** — ARGUS 의 진단 대상이 된 여행 예약 플랫폼 (7명) | 숙소 · 렌터카 검색 / 예약 API, 판매자 숙소 등록, 인원 추가요금 | Java 17 · Spring Boot · JPA · Flyway · React |
+| **MINI 3**<br/>2026.05 | **[MACTA](https://github.com/Hyeonseok93/SK-Rookies5-MINI3_MACTA)** — 실시간 경매 플랫폼 (6명) | 회원 · JWT 인증, 마이페이지, 찜하기, 보안 보완, 마감 스케줄러 | Java 17 · Spring Boot · Spring Security · AWS S3 |
+| **MINI 2**<br/>2026.03 ~ 04 | **[FULL COUNT](https://github.com/Eojinn/FullCount_Re)** — 야구 팬 커뮤니티 · 티켓 양도 플랫폼 (5명) | 마이페이지, 직관 기록 캘린더, 크루 · 메이트 모집 | Java 17 · Spring Boot · JPA · React |
+| **MINI 1**<br/>2026.02 | **[주식 흐름 분석](https://github.com/Eojinn/1team_mini_PJT)** — 네이버 주식 데이터 수집 · 분석 | 팀 참여 | Python · 웹 스크래핑 |
+
+<!-- MINI 1 은 커밋 기록에 내 작업이 없어 "팀 참여"로만 적음. 맡은 부분이 있으면 바꾸기 -->
+
+<details>
+<summary><b>🎯 FINAL — ARGUS : 악성 파일 업로드 진단 모듈 (KISA 가이드라인 2-1)</b></summary>
+
+- **대상 찾기** 수집된 API 목록에서 파일 업로드 엔드포인트를 자동으로 골라내고, 계정별 로그인 상태로 나눠 진단
+- **우회 시도** 위험 확장자 17종 × 우회 기법 8가지(MIME 위장 · 매직 바이트 · 이중 확장자 · 널 바이트 · 대소문자 등). 확장자 목록은 YAML 로 분리해 코드 수정 없이 추가
+- **오탐 줄이기** 정상 이미지를 먼저 올려 보고, 이것부터 거부되면 취약점이 아닌 "오탐 후보"로 따로 표시
+- **경로 노출 점검** 업로드 응답에 서버 내부 경로 · 사설 IP · 스택 트레이스가 섞여 나오는지 검사
+- **증적 · 결과서** Playwright 로 요청 / 응답 증거 화면을 캡처하고, 탐지 기법 → 결과 → 대응방안 순서의 PDF 결과서로 내려받기
+- **인프라** 백엔드 EC2 를 Terraform 으로 구성 — 프라이빗 서브넷, SSM 전용 접속(퍼블릭 IP 없음), IMDSv2 강제, 데이터 볼륨 자동 포맷 · 마운트
+
+</details>
+
+<details>
+<summary><b>🧳 FINAL — ONDE : 숙소 · 렌터카 예약</b></summary>
+
+- 숙소 · 렌터카 검색과 날짜별 재고를 차감하는 예약, 판매자 숙소 등록 · 객실 재고 관리 API 의 초기 구현
+- 기준 인원을 넘으면 붙는 객실 추가요금 계산 (Flyway 마이그레이션 포함), 렌터카 지역 검색
+- 판매자용 날짜별 재고 · 가격 캘린더 등 React 화면
+
+</details>
+
+<details>
+<summary><b>🔨 MINI 3 — MACTA : 인증과 보안</b></summary>
+
+- 회원가입 · 로그인 · JWT 필터 · 공통 예외 처리 등 백엔드 인증 구조를 처음부터 구현, 아이디 · 닉네임 · 이메일 중복 확인 API
+- 마이페이지의 등록 / 입찰 / 관심 경매 목록 API 를 같은 페이지네이션 규격으로 통일, 찜하기 기능
+- 액세스 토큰 수명 24시간 → 1시간, 비로그인 허용 범위를 경매 조회(GET)로 제한, 이미지 업로드에 확장자 화이트리스트 추가
+- 경매 마감 처리를 건별 트랜잭션으로 분리 → FILE 005 INCIDENT #06
+
+</details>
+
+<details>
+<summary><b>⚾ MINI 2 — FULL COUNT : 마이페이지와 모집</b></summary>
+
+- 직관 기록 캘린더(경기 결과 · 인증 사진 · 메모)를 백엔드 API 부터 React 화면까지 구현
+- 프로필 · 비밀번호 변경, 내 활동 내역 조회
+- 크루 · 메이트 모집글 작성, 비공개 글, 강제 퇴장 · 나가기
+- 브라우저 History API 로 뒤로 가기 / 앞으로 가기가 되는 화면 전환
+
+</details>
+
+---
+
+<!-- ═══════════════════════  FILE 005  ═══════════════════════ -->
+## 🧪 FILE 005 — INCIDENT REPORTS
 
 > *Recovered from the facility logs. Each entry: symptom → cause → containment → result.*
 
@@ -167,10 +236,30 @@
 
 </details>
 
+<details>
+<summary><b>INCIDENT #06 — [MACTA] 경매 한 건의 오류가 전체 마감 처리를 멈출 수 있던 구조</b></summary>
+
+- **SYMPTOM** 매분 도는 마감 스케줄러가 만료된 경매를 한꺼번에 처리해, 한 건에서 예외가 나면 나머지까지 처리되지 않을 위험
+- **CAUSE** 반복문 전체가 트랜잭션 하나로 묶여 있었고, 경매 엔티티를 통째로 불러옴
+- **CONTAINMENT** 마감 처리를 별도 서비스로 옮겨 경매 1건 = 트랜잭션 1개로 분리, 실패한 건은 로그만 남기고 계속 진행, 대상은 ID 목록만 조회, 이미 마감된 경매는 건너뜀
+- **RESULT** 오류의 영향이 해당 경매 한 건으로 줄고, 중복 마감도 방지
+
+</details>
+
+<details>
+<summary><b>INCIDENT #07 — [ARGUS] 재진단할 때마다 대상 서버에 공격 파일이 다시 올라가던 문제</b></summary>
+
+- **SYMPTOM** 진단 후 자동으로 도는 증거 캡처가 매번 실제 서버에 테스트용 악성 파일을 재업로드. 캡처를 건너뛰게 하면 이번엔 예전 스크린샷이 그대로 남음
+- **CAUSE** "요청 재현"과 "화면 캡처"가 한 단계로 묶여 있었음
+- **CONTAINMENT** 첫 재현 때의 요청 / 응답을 저장해 두고, 재진단 때는 저장된 기록으로 화면만 새로 캡처
+- **RESULT** 대상 서버에 추가 업로드 없이 스크린샷은 항상 새로 생성, 두 조건을 회귀 테스트로 고정
+
+</details>
+
 ---
 
-<!-- ═══════════════════════  FILE 005  ═══════════════════════ -->
-## 🔬 FILE 005 — RESEARCH ARCHIVE
+<!-- ═══════════════════════  FILE 006  ═══════════════════════ -->
+## 🔬 FILE 006 — RESEARCH ARCHIVE
 
 ```text
 ┌─ RESEARCH FILE ── SPECIMEN: DATABASE ENCRYPTION ─────────────────────┐
@@ -197,8 +286,8 @@
 
 ---
 
-<!-- ═══════════════════════  FILE 006  ═══════════════════════ -->
-## 🛡️ FILE 006 — SECURITY PROTOCOL
+<!-- ═══════════════════════  FILE 007  ═══════════════════════ -->
+## 🛡️ FILE 007 — SECURITY PROTOCOL
 
 ```diff
 + [SECURED]  Secrets ............ 환경변수 · gitignore 설정만, 코드에 기본 비밀 값 없음
@@ -245,6 +334,7 @@
 | `15` | ![Linux](https://img.shields.io/badge/Linux-0d0d0d?style=for-the-badge&logo=linux&logoColor=b30000) | | `16` | ![Docker](https://img.shields.io/badge/Docker-0d0d0d?style=for-the-badge&logo=docker&logoColor=b30000) |
 | `17` | ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-0d0d0d?style=for-the-badge&logo=githubactions&logoColor=b30000) | | `18` | ![Gradle](https://img.shields.io/badge/Gradle-0d0d0d?style=for-the-badge&logo=gradle&logoColor=b30000) |
 | `19` | ![Postman](https://img.shields.io/badge/Postman-0d0d0d?style=for-the-badge&logo=postman&logoColor=b30000) | | `20` | ![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-0d0d0d?style=for-the-badge&logo=owasp&logoColor=b30000) |
+| `21` | ![Terraform](https://img.shields.io/badge/Terraform-0d0d0d?style=for-the-badge&logo=terraform&logoColor=b30000) | | `22` | ![FastAPI](https://img.shields.io/badge/FastAPI-0d0d0d?style=for-the-badge&logo=fastapi&logoColor=b30000) |
 
 <sub>※ 아이템을 조합하면 새로운 프로젝트가 생성됩니다</sub>
 
@@ -274,7 +364,7 @@
 
 | TYPE | ITEM | STATUS |
 |---|---|---|
-| 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** | ACQUIRED |
+| 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** — 활동 내용은 FILE 004 | ACQUIRED |
 | 📄 PAPER | **AES, RSA, Hybrid 기반 데이터베이스 암·복호화 성능 분석** — 융합보안논문지 25권 4호 (2025.10), 주저자 · [DOI](https://doi.org/10.33778/kcsa.2025.25.4.207) | PUBLISHED |
 | 📝 CERTIFICATE | 정보처리기사 — 필기 합격 · 실기 준비 중 | IN PROGRESS |
 | 🐧 CERTIFICATE | 리눅스마스터 1급 | PREPARING |
@@ -287,8 +377,13 @@
 ## 📜 SURVIVAL LOG
 
 ```text
-[ DAY ??? ]  SK쉴더스 Rookies 개발 5기 — 🏆 대상 수상, RARE ITEM 획득
 [ 2025.10 ]  📄 논문 게재 — 융합보안논문지 25권 4호 (DB 암·복호화 성능 분석, 주저자)
+[ 2026.02 ]  SK쉴더스 Rookies 개발 5기 — 미니 1차 주식 흐름 분석
+[ 2026.04 ]  Rookies 미니 2차 — FULL COUNT (마이페이지 · 직관 캘린더 · 크루 모집)
+[ 2026.05 ]  Rookies 미니 3차 — MACTA (JWT 인증 · 보안 보완 · 마감 스케줄러)
+[ 2026.06 ]  Rookies 최종 — ONDE (숙소 · 렌터카 예약)
+[ 2026.07 ]  Rookies 최종 — ARGUS (악성 파일 업로드 진단 모듈 · Terraform)
+[ DAY ??? ]  🏆 SK쉴더스 Rookies 개발 5기 대상 수상, RARE ITEM 획득
 [ DAY ??? ]  OPERATION PITCH 개시 — Spring Boot · React 로 FC1878 뼈대 구축
 [ DAY ??? ]  실데이터 연동 (football-data.org) · JWT · 소셜 로그인
 [ DAY ??? ]  CI 파이프라인 · 키 유출 이중 검사 구축
