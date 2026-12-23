@@ -126,15 +126,15 @@
 │                  ONDE   travel platform, the scan target             │
 │  MY ROLE ....... auth, my page, booking domain, scan module 2-1,     │
 │                  backend EC2 (Terraform)                             │
-│  RESULT ........ GRAND PRIZE                                         │
+│  RESULT ........ GRAND PRIZE (ARGUS + ONDE)                          │
 │  STATUS ........ CLEARED                                             │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
 | MISSION | 프로젝트 | 맡은 부분 | 기술 |
 |---|---|---|---|
-| **FINAL**<br/>2026.07 | **[ARGUS](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ARGUS)** — 웹 · API 취약점 자동 진단 플랫폼 (7명) | 악성 파일 업로드 진단 모듈, 증적 캡처 · 결과서, 백엔드 EC2 | Python · FastAPI · OWASP ZAP · Playwright · Terraform |
-| **FINAL**<br/>2026.05 ~ 06 | **[ONDE](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ONDE)** — ARGUS 의 진단 대상이 된 여행 예약 플랫폼 (7명) | 숙소 · 렌터카 검색 / 예약 API, 판매자 숙소 등록, 인원 추가요금 | Java 17 · Spring Boot · JPA · Flyway · React |
+| **FINAL** 🏆<br/>2026.07 | **[ARGUS](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ARGUS)** — 웹 · API 취약점 자동 진단 플랫폼 (7명) | 악성 파일 업로드 진단 모듈, 증적 캡처 · 결과서, 백엔드 EC2 | Python · FastAPI · OWASP ZAP · Playwright · Terraform |
+| **FINAL** 🏆<br/>2026.05 ~ 06 | **[ONDE](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ONDE)** — ARGUS 의 진단 대상이 된 여행 예약 플랫폼 (7명) | 숙소 · 렌터카 검색 / 예약 API, 판매자 숙소 등록, 인원 추가요금 | Java 17 · Spring Boot · JPA · Flyway · React |
 | **MINI 3**<br/>2026.05 | **[MACTA](https://github.com/Hyeonseok93/SK-Rookies5-MINI3_MACTA)** — 실시간 경매 플랫폼 (6명) | 회원 · JWT 인증, 마이페이지, 찜하기, 보안 보완, 마감 스케줄러 | Java 17 · Spring Boot · Spring Security · AWS S3 |
 | **MINI 2**<br/>2026.03 ~ 04 | **[FULL COUNT](https://github.com/Eojinn/FullCount_Re)** — 야구 팬 커뮤니티 · 티켓 양도 플랫폼 (5명) | 마이페이지, 직관 기록 캘린더, 크루 · 메이트 모집 | Java 17 · Spring Boot · JPA · React |
 | **MINI 1**<br/>2026.02 | **[주식 흐름 분석](https://github.com/Eojinn/1team_mini_PJT)** — 네이버 주식 데이터 수집 · 분석 | 팀 참여 | Python · 웹 스크래핑 |
@@ -353,7 +353,7 @@
         ║   ★ YOU OBTAINED A RARE ITEM ★               ║
         ║                                              ║
         ║   [ SK SHIELDUS ROOKIES — DEV 5TH ]          ║
-        ║           GRAND PRIZE                        ║
+        ║           GRAND PRIZE : ARGUS + ONDE         ║
         ║                                              ║
         ║   "Proof of survival. Handle with care."     ║
         ║                                              ║
@@ -364,12 +364,12 @@
 
 | TYPE | ITEM | STATUS |
 |---|---|---|
-| 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** — 활동 내용은 FILE 004 | ACQUIRED |
+| 🏆 AWARD | **SK쉴더스 Rookies 개발 5기 대상** — 최종 프로젝트 ARGUS · ONDE (FILE 004) | ACQUIRED |
 | 📄 PAPER | **AES, RSA, Hybrid 기반 데이터베이스 암·복호화 성능 분석** — 융합보안논문지 25권 4호 (2025.10), 주저자 · [DOI](https://doi.org/10.33778/kcsa.2025.25.4.207) | PUBLISHED |
 | 📝 CERTIFICATE | 정보처리기사 — 필기 합격 · 실기 준비 중 | IN PROGRESS |
 | 🐧 CERTIFICATE | 리눅스마스터 1급 | PREPARING |
 
-<!-- 수상 날짜 · 수상 프로젝트 이름, 다른 자격증 · 교육은 위 표에 한 줄씩 추가 -->
+<!-- 수상 날짜, 다른 자격증 · 교육은 위 표에 한 줄씩 추가 -->
 
 ---
 
@@ -383,7 +383,7 @@
 [ 2026.05 ]  Rookies 미니 3차 — MACTA (JWT 인증 · 보안 보완 · 마감 스케줄러)
 [ 2026.06 ]  Rookies 최종 — ONDE (숙소 · 렌터카 예약)
 [ 2026.07 ]  Rookies 최종 — ARGUS (악성 파일 업로드 진단 모듈 · Terraform)
-[ DAY ??? ]  🏆 SK쉴더스 Rookies 개발 5기 대상 수상, RARE ITEM 획득
+[ DAY ??? ]  🏆 SK쉴더스 Rookies 개발 5기 대상 수상 (ARGUS · ONDE), RARE ITEM 획득
 [ DAY ??? ]  OPERATION PITCH 개시 — Spring Boot · React 로 FC1878 뼈대 구축
 [ DAY ??? ]  실데이터 연동 (football-data.org) · JWT · 소셜 로그인
 [ DAY ??? ]  CI 파이프라인 · 키 유출 이중 검사 구축
