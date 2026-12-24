@@ -143,7 +143,7 @@
 
 ```text
 ┌─ TRAINING RECORD ── SK SHIELDUS ROOKIES ── DEV 5TH ──────────────────┐
-│  PERIOD ........ 2026.02 - 2026.07 (by project commits)              │
+│  PERIOD ........ 2026.01.30 - 2026.07.30                             │
 │  MISSIONS ...... 3 mini projects + 1 final project (2 systems)       │
 │  FINAL ......... ARGUS  web/API vulnerability scanner                │
 │                  ONDE   travel platform, the scan target             │
@@ -398,12 +398,13 @@
 
 ```text
 [ 2025.10 ]  📄 논문 게재 — 융합보안논문지 25권 4호 (DB 암·복호화 성능 분석, 주저자)
-[ 2026.02 ]  SK쉴더스 Rookies 개발 5기 — 미니 1차 주식 흐름 분석
+[ 2026.01 ]  SK쉴더스 Rookies 개발 5기 교육 시작 (01.30)
+[ 2026.02 ]  Rookies 미니 1차 — 주식 흐름 분석
 [ 2026.04 ]  Rookies 미니 2차 — FULL COUNT (마이페이지 · 직관 캘린더 · 크루 모집)
 [ 2026.05 ]  Rookies 미니 3차 — MACTA (JWT 인증 · 보안 보완 · 마감 스케줄러)
 [ 2026.06 ]  Rookies 최종 — ONDE (숙소 · 렌터카 예약)
 [ 2026.07 ]  Rookies 최종 — ARGUS (악성 파일 업로드 진단 모듈 · Terraform)
-[ 2026.07 ]  🏆 SK쉴더스 Rookies 개발 5기 대상 수상 (ARGUS · ONDE, 07.30), RARE ITEM 획득
+[ 2026.07 ]  🏆 SK쉴더스 Rookies 개발 5기 수료 · 대상 수상 (ARGUS · ONDE, 07.30), RARE ITEM 획득
 [ 2026.09 ]  📝 정보처리기사 필기 합격 — 실기 준비 시작 (09.09)
 [ 2026.11 ]  OPERATION PITCH 개시 — Spring Boot · React 로 FC1878 뼈대 구축 (11.18)
 [ 2026.11 ]  실데이터 연동 (football-data.org) · JWT · 소셜 로그인 (11.20)
