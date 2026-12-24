@@ -16,7 +16,20 @@
 **Spring Boot 기반 백엔드 개발자 · 보안을 먼저 생각하는 DevSecOps 지향**<br/>
 <sub>SK쉴더스 Rookies 개발 5기 🏆 대상 · 융합보안논문지 논문 게재(주저자) · 실시간 축구 플랫폼 FC1878 개발 중</sub>
 
+<a href="mailto:aj41212@gmail.com"><img src="https://img.shields.io/badge/EMAIL-aj41212%40gmail.com-8b0000?style=for-the-badge&logo=gmail&logoColor=e0e0e0&labelColor=0d0d0d" alt="이메일 aj41212@gmail.com"/></a>
+
 </div>
+
+---
+
+<!-- ═══════════════════════  SUMMARY  ═══════════════════════ -->
+## ⭐ 대표 작업 — KEY FILES
+
+| | 무엇을 | 내가 한 일 | 보기 |
+|---|---|---|---|
+| ⚽ **FC1878**<br/>개인 · 개발 중 | 실시간 축구 플랫폼 | 백엔드 · 프론트엔드 전체 개발. 실시간 순위표, 소셜 로그인 · 토큰 회전, 외부 API 한도 관리 | [저장소](https://github.com/Eojinn/FC1878) · [구조도](https://github.com/Eojinn/FC1878#architecture) |
+| 🏆 **ARGUS**<br/>7인 팀 · 루키즈 대상 | 웹 · API 취약점 자동 진단 플랫폼 | 악성 파일 업로드 진단 모듈, 증적 캡처 · PDF 결과서, 백엔드 EC2(Terraform) | [PR #45](https://github.com/UR-ARGUS/ARGUS_Merge/pull/45) · [상세](#rookies) |
+| 📄 **논문**<br/>주저자 · 2025.10 | AES · RSA · 하이브리드 DB 암호화 성능 분석 | 세 방식을 Java 로 직접 구현해 MySQL · SQLite 에서 속도 · 메모리 비교 | [DOI](https://doi.org/10.33778/kcsa.2025.25.4.207) |
 
 ---
 
@@ -40,9 +53,6 @@
 │  STATUS ........ STILL ALIVE. STILL CODING.              │
 └──────────────────────────────────────────────────────────┘
 ```
-
-> *"The night I first ran `git push --force`, I knew there was no turning back..."*
-> — recovered diary page, author unknown
 
 ---
 
@@ -96,12 +106,11 @@
 
 | 🔎 EVIDENCE | 내용 |
 |---|---|
-| **실시간** | 2분 주기 동기화 → 바뀐 경기만 WebSocket(STOMP)으로 푸시. 경기일정 · 경기 상세 · **실시간 예상 순위표** · 브라우저 경기 알림이 새로고침 없이 갱신 |
-| **인증 · 보안** | JWT + 리프레시 토큰 회전(Redis, 해시 저장 · HttpOnly 쿠키), 구글 · 카카오 · 애플 소셜 로그인, 이메일 인증 · 비밀번호 재설정(해시 · 1회용 토큰), 로그인 시도 제한, 비밀번호 정책, 관리자 권한 매 요청 DB 재확인 · 이용 정지 즉시 반영 |
-| **데이터** | 테이블 24개를 Flyway 마이그레이션(V1~V31)으로 관리, 외부 데이터 6곳 연동(football-data.org · API-Football · Wikidata · 네이버 · 해외 RSS · Gemini), 무료 플랜 한도(분당 10회 · 하루 100회)를 서버에서 지키는 요청 간격 · Redis 하루 사용량 카운터 |
-| **기능** | 월드컵 · 유로 · 챔스 조별리그 / 토너먼트 대진표 · 지난 대회 기록, 순위 화면 통계(팀 기록 · 포지션별 공격포인트 · 평점 · 태클 · 선방 같은 세부 기록), 승부예측 자동 정산(스코어 · 소수 의견 · 연속 적중 보너스) · 주간 / 월간 랭킹, 팬 평점과 Gemini AI 경기 리뷰, DB 를 직접 조회하는 AI 챗봇(함수 호출), 전술판 · 팀빌더(공유 링크 · PNG 저장), 신고 · 관리자 페이지 |
-| **선수 사진** | Wikidata 사진 + **OpenCV 얼굴 인식**으로 얼굴 중심 자르기, 라이선스가 분명한 출처만 사용 |
-| **품질** | 테스트 클래스 36개(JUnit 5 · Mockito · Testcontainers), push 마다 CI(테스트 · 프론트 빌드), Swagger 문서, 전 코드 한국어 주석, README 에 아키텍처 · ER 다이어그램 |
+| **실시간 처리** | 2분마다 경기 데이터를 동기화하고 바뀐 경기만 WebSocket(STOMP)으로 푸시 → 스코어 · 예상 순위표 · 경기 알림이 새로고침 없이 갱신 |
+| **인증 · 보안** | JWT + 리프레시 토큰 회전(Redis 해시 저장 · HttpOnly 쿠키), 구글 · 카카오 · 애플 로그인, 로그인 시도 제한, 관리자 권한은 요청마다 DB 에서 재확인 |
+| **외부 API 관리** | 외부 데이터 6곳 연동. 무료 한도(분당 10회 · 하루 100회)를 넘지 않도록 요청 간격과 하루 사용량(Redis)을 서버가 제어 |
+
+테이블 24개(Flyway V1~V33) · 테스트 클래스 36개 · push 마다 CI. 승부예측, AI 챗봇, 전술판 등 전체 기능은 [저장소 README](https://github.com/Eojinn/FC1878#readme)에 정리했습니다.
 
 <div align="center">
 
@@ -116,6 +125,8 @@
 ---
 
 <!-- ═══════════════════════  FILE 004  ═══════════════════════ -->
+<a id="rookies"></a>
+
 ## 🎖️ FILE 004 — TRAINING RECORD : SK SHIELDUS ROOKIES
 
 ```text
@@ -131,15 +142,12 @@
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-| MISSION | 프로젝트 | 맡은 부분 | 기술 |
-|---|---|---|---|
-| **FINAL** 🏆<br/>2026.07 | **[ARGUS](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ARGUS)** — 웹 · API 취약점 자동 진단 플랫폼 (7명) | 악성 파일 업로드 진단 모듈, 증적 캡처 · 결과서, 백엔드 EC2 | Python · FastAPI · OWASP ZAP · Playwright · Terraform |
-| **FINAL** 🏆<br/>2026.05 ~ 06 | **[ONDE](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ONDE)** — ARGUS 의 진단 대상이 된 여행 예약 플랫폼 (7명) | 숙소 · 렌터카 검색 / 예약 API, 판매자 숙소 등록, 인원 추가요금 | Java 17 · Spring Boot · JPA · Flyway · React |
-| **MINI 3**<br/>2026.05 | **[MACTA](https://github.com/Hyeonseok93/SK-Rookies5-MINI3_MACTA)** — 실시간 경매 플랫폼 (6명) | 회원 · JWT 인증, 마이페이지, 찜하기, 보안 보완, 마감 스케줄러 | Java 17 · Spring Boot · Spring Security · AWS S3 |
-| **MINI 2**<br/>2026.03 ~ 04 | **[FULL COUNT](https://github.com/Eojinn/FullCount_Re)** — 야구 팬 커뮤니티 · 티켓 양도 플랫폼 (5명) | 마이페이지, 직관 기록 캘린더, 크루 · 메이트 모집 | Java 17 · Spring Boot · JPA · React |
-| **MINI 1**<br/>2026.02 | **[주식 흐름 분석](https://github.com/Eojinn/1team_mini_PJT)** — 네이버 주식 데이터 수집 · 분석 | 팀 참여 | Python · 웹 스크래핑 |
-
-<!-- MINI 1 은 커밋 기록에 내 작업이 없어 "팀 참여"로만 적음. 맡은 부분이 있으면 바꾸기 -->
+| MISSION | 프로젝트 | 맡은 부분 | 기술 | 내 작업 |
+|---|---|---|---|---|
+| **FINAL** 🏆<br/>2026.07 | **[ARGUS](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ARGUS)** — 웹 · API 취약점 자동 진단 플랫폼 (7명) | 악성 파일 업로드 진단 모듈, 증적 캡처 · 결과서, 백엔드 EC2 | Python · FastAPI · OWASP ZAP · Playwright · Terraform | [진단 모듈 #45](https://github.com/UR-ARGUS/ARGUS_Merge/pull/45)<br/>[증적 캡처 #55](https://github.com/UR-ARGUS/ARGUS_Merge/pull/55)<br/>[결과서 #64](https://github.com/UR-ARGUS/ARGUS_Merge/pull/64)<br/>[EC2 #5](https://github.com/UR-ARGUS/ARGUS_Infra/pull/5) |
+| **FINAL** 🏆<br/>2026.05 ~ 06 | **[ONDE](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ONDE)** — ARGUS 의 진단 대상이 된 여행 예약 플랫폼 (7명) | 숙소 · 렌터카 검색 / 예약 API, 판매자 숙소 등록, 인원 추가요금 | Java 17 · Spring Boot · JPA · Flyway · React | [커밋 목록](https://github.com/Hyeonseok93/SK-Rookies5-FINAL_ONDE/commits?author=Eojinn) |
+| **MINI 3**<br/>2026.05 | **[MACTA](https://github.com/Hyeonseok93/SK-Rookies5-MINI3_MACTA)** — 실시간 경매 플랫폼 (6명) | 회원 · JWT 인증, 마이페이지, 찜하기, 보안 보완, 마감 스케줄러 | Java 17 · Spring Boot · Spring Security · AWS S3 | [인증 #1](https://github.com/SK-Rookies5-Auction/backend/pull/1)<br/>[보안 보완 #7](https://github.com/SK-Rookies5-Auction/backend/pull/7)<br/>[스케줄러 #36](https://github.com/SK-Rookies5-Auction/backend/pull/36) |
+| **MINI 2**<br/>2026.03 ~ 04 | **[FULL COUNT](https://github.com/Eojinn/FullCount_Re)** — 야구 팬 커뮤니티 · 티켓 양도 플랫폼 (5명) | 마이페이지, 직관 기록 캘린더, 크루 · 메이트 모집 | Java 17 · Spring Boot · JPA · React | [캘린더 #1](https://github.com/Rookies5-MiniPj2-Team5/FullCount-BE/pull/1)<br/>[승인제 모집 #21](https://github.com/Rookies5-MiniPj2-Team5/FullCount-BE/pull/21)<br/>[퇴장 · 나가기 #24](https://github.com/Rookies5-MiniPj2-Team5/FullCount-BE/pull/24) |
 
 <details>
 <summary><b>🎯 FINAL — ARGUS : 악성 파일 업로드 진단 모듈 (KISA 가이드라인 2-1)</b></summary>
