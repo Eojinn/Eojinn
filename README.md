@@ -114,6 +114,18 @@
 
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/Eojinn/FC1878/main/docs/images/home.png" alt="FC1878 홈 화면: 리그 메뉴, 배너, 내 팀 일정과 순위" width="820"/>
+
+| 실시간 예상 순위표 | DB 를 조회해 답하는 AI 챗봇 |
+|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/Eojinn/FC1878/main/docs/images/live-standings.png" alt="진행 중이거나 방금 끝난 경기를 반영한 예상 순위표" width="420"/> | <img src="https://raw.githubusercontent.com/Eojinn/FC1878/main/docs/images/ai-chatbot.png" alt="선수의 시즌 기록을 물어보고 답을 받은 챗봇 화면" width="380"/> |
+
+<sub><a href="https://github.com/Eojinn/FC1878#preview">화면 더 보기 →</a></sub>
+
+</div>
+
+<div align="center">
+
 <a href="https://github.com/Eojinn/FC1878"><img src="https://img.shields.io/badge/OPEN%20MISSION%20FILE-FC1878-8b0000?style=for-the-badge&logo=github&logoColor=e0e0e0&labelColor=0d0d0d"/></a>
 <a href="https://github.com/Eojinn/FC1878#architecture"><img src="https://img.shields.io/badge/BLUEPRINT-ARCHITECTURE-3b0000?style=for-the-badge&labelColor=0d0d0d"/></a>
 <!-- 배포하면 데모 버튼 추가:
